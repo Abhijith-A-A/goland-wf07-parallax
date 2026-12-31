@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Rubik", system-ui, -apple-system, sans-serif;
+  --font-sans: "Heebo", "Rubik", system-ui, -apple-system, sans-serif;
+  --font-script: "Amatic SC", "Rubik", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Warm Golan Mountain Lodge Palette */
+  --lodge-basalt: #1a1511;
+  --lodge-basalt-soft: #261f19;
+  --lodge-timber: #33261b;
+  --lodge-cedar: #8b5a2b;
+  --lodge-parchment: #f6efe4;
+  --lodge-sand: #eae0cf;
+  --lodge-olive: #4a5e3b;
+  --lodge-olive-light: #647c50;
+  --lodge-amber: #d98a2b;
+  --lodge-amber-soft: #f3c167;
+  --lodge-ink: #221b15;
+  --lodge-ink-muted: #5c4e41;
+  --lodge-cream: #f7f1e7;
+
+  /* Framed accents ONLY (never global!) */
+  --vr-cobalt: #38bdf8;
+  --vr-violet: #8b5cf6;
+  --laser-emerald: #34d399;
+
+  /* Semantic shadcn mapping (warm parchment default for readable sections) */
+  --background: #f6efe4;
+  --foreground: #221b15;
+  --card: #fbf7f0;
+  --card-foreground: #221b15;
+  --popover: #fbf7f0;
+  --popover-foreground: #221b15;
+  --primary: #4a5e3b;
+  --primary-foreground: #f7f1e7;
+  --secondary: #eae0cf;
+  --secondary-foreground: #221b15;
+  --muted: #e5d8c4;
+  --muted-foreground: #5c4e41;
+  --accent: #d98a2b;
+  --accent-foreground: #1a1511;
+  --destructive: #a63228;
+  --destructive-foreground: #f7f1e7;
+  --border: #d7c7af;
+  --input: #d2c0a5;
+  --ring: #d98a2b;
+
+  /* Motion Tokens (Emil Kowalski + Dec 2026 playbook) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--lodge-basalt);
+    overflow-x: clip;
+    scrollbar-color: #8b5a2b #1a1511;
+    scrollbar-width: thin;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--lodge-basalt);
+    color: var(--lodge-ink);
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    caret-color: var(--lodge-amber);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(217, 138, 43, 0.32);
+    color: #1a1511;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lodge-amber);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll-driven progress bar (animation-timeline STRICTLY after animation shorthand) */
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  animation: scroll-progress-grow 1s linear both;
+  animation-timeline: scroll(root);
+}
+
+[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+/* Subtle organic brushstroke divider mask (echoing GO.Land logo activity bands) */
+.brush-edge-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 89%,
+    92% 94%, 84% 87%, 73% 95%, 61% 88%, 49% 96%, 37% 89%, 25% 95%, 13% 88%, 4% 94%, 0% 90%
+  );
+}
+
+.brush-edge-top {
+  clip-path: polygon(
+    0% 8%, 7% 2%, 18% 9%, 30% 1%, 43% 8%, 55% 2%, 67% 9%, 79% 2%, 91% 8%, 100% 3%,
+    100% 100%, 0% 100%
+  );
+}
+
+/* Subtle physical timber-grain band overlay (from real client venue wood photo) */
+.lodge-timber-strip {
+  background-image:
+    linear-gradient(180deg, rgba(26, 21, 17, 0.52), rgba(26, 21, 17, 0.34), rgba(26, 21, 17, 0.56)),
+    url('./layers/tex-timber-beam.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Magic UI inspired shimmer beam (pure GPU transform) */
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.shimmer-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(243, 193, 103, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shimmer-sweep:hover::after {
+    animation: beam-sweep 750ms var(--ease-out) both;
+  }
+}
+
+/* Tactile button press detent */
+.btn-detent {
+  transition: transform 160ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn-detent:active {
+  transform: scale(0.97);
+}
+
+/* Gentle continuous lamp filament breathing (tiny GPU opacity only) */
+@keyframes filament-pulse {
+  0%, 100% { opacity: 0.94; }
+  50% { opacity: 1; }
+}
+
+.lamp-glow {
+  animation: filament-pulse 4.8s ease-in-out infinite;
+}
+
+/* Infinite marquee for game modes & lodge notes (paused on hover) */
+@keyframes marquee-x {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 32s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Safe touch / reduced motion discipline */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-progress-bar,
+  .lamp-glow,
+  .marquee-track,
+  .shimmer-sweep:hover::after {
+    animation: none !important;
+  }
+  .btn-detent {
+    transition: opacity 160ms ease, background-color 160ms ease !important;
+  }
+  .btn-detent:active {
+    transform: none !important;
+  }
+}
